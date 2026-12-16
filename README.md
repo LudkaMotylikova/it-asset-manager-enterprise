@@ -228,11 +228,30 @@ python manage.py migrate
 python manage.py setup_roles
 ```
 
+
 ### 8. Create a superuser
 
 ```bash
 python manage.py createsuperuser
 ```
+
+Follow the prompts to create your own username,
+email address, and password.
+
+Use these credentials to sign in to the application.
+The superuser account has full access to all
+application features.
+
+Additional users can be created through the Django
+Admin interface and assigned to one of the following roles:
+
+- Administrator
+- IT Manager
+- Viewer
+
+No predefined user accounts or personal credentials
+are included in this repository.
+
 
 ### 9. Start the development server
 
