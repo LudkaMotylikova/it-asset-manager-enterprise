@@ -1,0 +1,164 @@
+{% extends "inventory/base.html" %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto bg-white rounded-xl shadow-sm p-8">
+
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">{{ asset.name }}</h1>
+
+        <span class="bg-slate-100 px-4 py-2 rounded-full">
+            {{ asset.get_status_display }}
+        </span>
+    </div>
+
+    <div class="grid grid-cols-2 gap-6">
+
+        <div>
+            <p class="text-sm text-slate-500">Asset tag</p>
+            <strong>{{ asset.asset_tag|default:"-" }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Serial number</p>
+            <strong>{{ asset.serial_number }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Manufacturer</p>
+            <strong>{{ asset.manufacturer|default:"-" }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Model</p>
+            <strong>{{ asset.model_name|default:"-" }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Category</p>
+            <strong>{{ asset.get_category_display }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Location</p>
+            <strong>{{ asset.location|default:"-" }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Purchase date</p>
+            <strong>{{ asset.purchase_date|date:"d.m.Y" }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Purchase price</p>
+            <strong>{{ asset.purchase_price }} EUR</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Current value</p>
+            <strong>{{ asset.current_value|floatformat:2 }} EUR</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Age</p>
+            <strong>{{ asset.age }} years</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Assigned to</p>
+            <strong>{{ asset.assigned_to|default:"-" }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Created at</p>
+            <strong>{{ asset.created_at|date:"d.m.Y H:i" }}</strong>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Last updated</p>
+            <strong>{{ asset.updated_at|date:"d.m.Y H:i" }}</strong>
+        </div>
+
+    </div>
+
+    <div class="mt-8 border-t border-slate-200 pt-4">
+        <p class="text-sm text-slate-500">Notes</p>
+        <p class="whitespace-pre-wrap">{{ asset.notes|default:"-" }}</p>
+    </div>
+
+    <!-- Assignment history -->
+    <div class="mt-8 border-t border-slate-200 pt-4">
+
+        <h2 class="text-lg font-bold mb-4">
+            Assignment History
+        </h2>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full border-collapse text-left text-sm">
+
+                <thead class="bg-slate-100">
+                    <tr>
+                        <th class="p-3">Employee</th>
+                        <th class="p-3">Assigned at</th>
+                        <th class="p-3">Released at</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for history in asset.assignment_history.all %}
+                    <tr class="border-b border-slate-200">
+
+                        <td class="p-3">
+                            {{ history.employee_name }}
+                        </td>
+
+                        <td class="p-3">
+                            {{ history.assigned_at|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td class="p-3">
+                            {% if history.released_at %}
+                                {{ history.released_at|date:"d.m.Y H:i" }}
+                            {% else %}
+                                <span class="text-green-600 font-medium">
+                                    Active
+                                </span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="p-4 text-center text-slate-500">
+                            No assignment history.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="flex items-center justify-between mt-8">
+
+        <a href="{% url 'inventory:assets' %}"
+            class="text-slate-600 no-underline">
+            &larr; Back to assets
+        </a>
+
+        {% if perms.inventory.change_asset %}
+        <a href="{% url 'inventory:asset_update' asset.pk %}"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg no-underline">
+            Edit asset
+        </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

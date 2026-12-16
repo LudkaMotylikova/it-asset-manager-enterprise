@@ -17,14 +17,44 @@
             IT Asset Manager
         </span>
 
+        {% if perms.inventory.view_asset %}
         <a class="text-white no-underline hover:text-blue-400"
             href="{% url 'inventory:dashboard' %}">Dashboard</a>
+        {% endif %}
 
+        {% if perms.inventory.view_employee %}
         <a class="text-white no-underline hover:text-blue-400"
             href="{% url 'inventory:employees' %}">Employees</a>
+        {% endif %}
 
+        {% if perms.inventory.view_asset %}
         <a class="text-white no-underline hover:text-blue-400"
             href="{% url 'inventory:assets' %}">Assets</a>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <div class="ml-auto flex items-center gap-4">
+
+                <span class="text-sm text-slate-300">
+                    {{ user.username }}
+                </span>
+
+                <form method="post"
+                    action="{% url 'logout' %}"
+                    hx-boost="false"
+                    class="m-0">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="bg-slate-700 hover:bg-red-600 text-white px-4 py-2 rounded-lg border-none cursor-pointer">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+        {% endif %}
 
     </nav>
 

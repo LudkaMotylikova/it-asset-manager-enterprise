@@ -1,104 +1,242 @@
 
-# IT Asset Manager
+# IT Asset Manager – Enterprise Edition
+
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite)
+![HTMX](https://img.shields.io/badge/HTMX-3366CC)
+![UnoCSS](https://img.shields.io/badge/UnoCSS-333333)
 
 ## Overview
 
 IT Asset Manager is a web-based application designed
-to manage company IT equipment, employee assignments,
-and asset valuation.
+to manage corporate IT assets, employees, asset
+assignments, and asset lifecycle operations.
 
-## Version
+The Enterprise Edition extends the original MVP with
+authentication, role-based authorization, assignment
+history, advanced filtering, Excel integration, and
+automated testing.
 
-1.0.0 - Minimum Viable Product (MVP)
+The project focuses on backend development,
+object-oriented programming, database management,
+and practical business logic.
 
 ## Features
 
-- Employee management
-- IT asset management
-- Asset assignment and release
-- Automatic asset valuation
-- Dynamic asset search
-- Asset management dashboard
-- Django administration
-- Automated testing
+### Dashboard
+
+- Asset inventory overview
+- Available, assigned, and retired asset statistics
+- Asset utilization
+- Purchase value and current asset value
+- Dynamic asset depreciation calculation
+
+### Asset Management
+
+- Create, view, update, and delete assets
+- Asset tags and serial numbers
+- Manufacturer and model information
+- Location and purchase information
+- Asset detail pages
+- Advanced search, filtering, and sorting
+- Pagination
+
+### Employee Management
+
+- Create, view, update, and delete employees
+- Employee detail pages
+- Assigned asset overview
+- Department filtering
+- Dynamic asset count
+- Search, sorting, and pagination
+
+### Asset Lifecycle
+
+Assets follow a controlled lifecycle:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Available
+    Available --> Assigned: Assign
+    Assigned --> Available: Release
+    Available --> Retired: Retire
+    Retired --> [*]
+```
+
+Business rules prevent invalid asset transitions.
+
+Assignment history records employee names,
+assignment dates, and release dates.
+
+### Authentication and Authorization
+
+The application uses Django's authentication and
+permission system.
+
+| Feature | Administrator | IT Manager | Viewer |
+|---|---|---|---|
+| View dashboard | Yes | Yes | Yes |
+| View assets | Yes | Yes | Yes |
+| View employees | Yes | Yes | Yes |
+| Create records | Yes | Yes | No |
+| Update records | Yes | Yes | No |
+| Delete records | Yes | No | No |
+| Assign assets | Yes | Yes | No |
+| Release assets | Yes | Yes | No |
+| Retire assets | Yes | Yes | No |
+| Excel import | Yes | Yes | No |
+| Excel export | Yes | Yes | Yes |
+
+### Excel Integration
+
+- Export asset inventory to Excel
+- Import new assets from Excel files
+- Input validation
+- Duplicate prevention
+- Transaction-based import
+- File size and row limits
 
 ## Technology Stack
 
-- Python
-- Django
-- SQLite
-- HTML
-- HTMX
-- UnoCSS
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Django | Web framework |
+| SQLite | Relational database |
+| Django ORM | Database operations |
+| Django Templates | Server-side rendering |
+| HTMX | Dynamic user interface |
+| UnoCSS | Styling |
+| openpyxl | Excel integration |
+| python-dotenv | Environment configuration |
+| Git | Version control |
+| GitHub | Source code hosting |
 
-## Architecture
+## Application Architecture
 
-The application follows Django's
-Model-View-Template (MVT) architecture.
+```mermaid
+flowchart TD
+    A[Browser / HTMX] --> B[Django URL Routing]
+    B --> C[Authentication and Authorization]
+    C --> D[Views]
+    D --> E[Forms and Validation]
+    D --> F[Models and Business Logic]
+    D --> G[Excel Integration]
+    E --> F
+    G --> F
+    F --> H[Django ORM]
+    H --> I[(SQLite Database)]
+    F --> J[Valuation Strategies]
+    D --> K[Django Templates]
+    K --> A
+```
 
-Object-oriented programming principles and design
-patterns are used to implement business logic.
+## Object-Oriented Programming
 
-### Design Patterns
+The project demonstrates the following concepts:
 
+- Classes and objects
+- Inheritance
+- Encapsulation
+- Abstraction
+- Polymorphism
+- Abstract base classes
 - Strategy Pattern
 - Factory Pattern
 
+Asset depreciation is implemented using valuation
+strategies, allowing different asset categories
+to follow different calculation rules.
+
+## Backend Concepts
+
+- Django ORM and QuerySets
+- Database relationships
+- Database migrations
+- Model and form validation
+- Custom management commands
+- Authentication middleware
+- Permission-based access control
+- Django signals
+- Database transactions
+- Aggregation and annotations
+- Pagination
+- Automated testing
+
 ## Installation
 
-Create a virtual environment:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/LudkaMotylikova/it-asset-manager-enterprise.git
+cd it-asset-manager-enterprise
+```
+
+### 2. Create a virtual environment
 
 ```powershell
 python -m venv .venv
 ```
 
-Activate the virtual environment:
+### 3. Activate the virtual environment
+
+Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Linux / macOS:
 
-```powershell
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-### Environment Configuration
+### 5. Configure environment variables
 
-Create a local environment configuration file:
-
-```powershell
-Copy-Item .env.example .env
-```
+Create a `.env` file using `.env.example`.
 
 Generate a Django secret key:
 
-```powershell
+```bash
 python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-Open the `.env` file and replace the placeholder
-with the generated secret key.
+Add the generated key to `.env`:
 
-Never commit the `.env` file to version control.
+```env
+SECRET_KEY=your-generated-secret-key
+```
 
+### 6. Apply database migrations
 
-Apply database migrations:
-
-```powershell
+```bash
 python manage.py migrate
 ```
 
-Create an administrator account:
+### 7. Configure application roles
 
-```powershell
+```bash
+python manage.py setup_roles
+```
+
+### 8. Create a superuser
+
+```bash
 python manage.py createsuperuser
 ```
 
-## Running the Application
+### 9. Start the development server
 
-```powershell
+```bash
 python manage.py runserver
 ```
 
@@ -106,25 +244,59 @@ Open the application:
 
 http://127.0.0.1:8000/
 
-## Running Tests
+Django administration:
 
-```powershell
+http://127.0.0.1:8000/admin/
+
+## Automated Testing
+
+Run the automated test suite:
+
+```bash
 python manage.py test
 ```
 
-## Project Status
+The test suite covers application functionality,
+business rules, authentication, and authorization.
 
-Phase 1 - MVP completed.
+## Security
 
-Phase 2 - Enterprise Edition planned.
+- Django authentication
+- Role-based permissions
+- CSRF protection
+- Server-side validation
+- Environment-based secret key configuration
+- Protected application views
 
-The current version is intended for local development
-and educational purposes, not production deployment.
+Production deployment requires additional
+environment-specific security configuration.
 
-## Project Goals
+## Live Demo
 
-- Learn Python and Django
-- Apply object-oriented programming principles
-- Understand backend architecture
-- Implement real-world business logic
-- Build an enterprise-level application
+Public demo deployment is planned.
+
+## Project Versions
+
+### Version 1.0 – MVP
+
+Initial asset and employee management application.
+
+[View the original MVP repository](https://github.com/LudkaMotylikova/it-asset-manager)
+
+### Version 2.0 – Enterprise Edition
+
+Extended application with authentication,
+authorization, asset lifecycle management,
+assignment history, Excel integration, advanced
+employee management, and automated testing.
+
+## Project Purpose
+
+This project was developed as a learning and
+portfolio project focused on Python, Django,
+object-oriented programming, backend architecture,
+and enterprise business logic.
+
+## Author
+
+LV Developer

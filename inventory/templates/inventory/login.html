@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | IT Asset Manager</title>
+    <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime"></script>
+</head>
+
+<body class="bg-slate-100 font-sans min-h-screen flex items-center justify-center m-0">
+
+    <div class="bg-white rounded-xl shadow-lg p-10 w-96 max-w-full box-border">
+
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-slate-900">
+                IT Asset Manager
+            </h1>
+
+            <p class="text-blue-600 text-xs font-bold tracking-widest">
+                ENTERPRISE EDITION
+            </p>
+
+            <p class="text-slate-500 text-sm mt-4">
+                Sign in to your account
+            </p>
+        </div>
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm">
+                    Invalid username or password.
+                </div>
+            {% endif %}
+
+            <div class="mb-4">
+                <label for="id_username" class="block font-medium mb-2">
+                    Username
+                </label>
+
+                <input type="text"
+                    name="username"
+                    id="id_username"
+                    autocomplete="username"
+                    class="w-full box-border p-3 border border-slate-300 rounded-lg"
+                    required autofocus>
+            </div>
+
+            <div class="mb-6">
+                <label for="id_password" class="block font-medium mb-2">
+                    Password
+                </label>
+
+                <input type="password"
+                    name="password"
+                    id="id_password"
+                    autocomplete="current-password"
+                    class="w-full box-border p-3 border border-slate-300 rounded-lg"
+                    required>
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg border-none cursor-pointer font-bold">
+                Sign in
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -2,27 +2,132 @@
 
 {% block content %}
 
-<div class="flex items-center justify-between mb-6">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+
     <h1 class="text-3xl font-bold">{{ title }}</h1>
 
-    <a href="{% url 'inventory:asset_create' %}"
-        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg no-underline">
-        + Add Asset
-    </a>
+    <div class="flex flex-wrap items-center gap-3">
+
+        <a href="{% url 'inventory:asset_export' %}"
+            hx-boost="false"
+            class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg no-underline">
+            Export Excel
+        </a>
+
+        {% if perms.inventory.add_asset %}
+        <a href="{% url 'inventory:asset_create' %}"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg no-underline">
+            + Add Asset
+        </a>
+        {% endif %}
+
+    </div>
+
 </div>
 
-<input type="search"
-    id="asset-search"
-    name="search"
-    placeholder="Search assets..."
-    class="w-80 p-3 border border-slate-300 rounded-lg mb-6 outline-none focus:border-blue-500"
+{% if perms.inventory.add_asset %}
+
+<!-- Excel import -->
+<form method="post"
+    action="{% url 'inventory:asset_import' %}"
+    enctype="multipart/form-data"
+    hx-boost="false"
+    class="flex flex-wrap items-center gap-3 mb-6">
+
+    {% csrf_token %}
+
+    <input type="file"
+        name="file"
+        accept=".xlsx"
+        required
+        class="p-2 border border-slate-300 rounded-lg bg-white">
+
+    <button type="submit"
+        class="bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg border-none cursor-pointer">
+        Import Excel
+    </button>
+
+</form>
+
+{% endif %}
+
+<!-- Search, filters and sorting -->
+<form id="asset-filters"
+    method="get"
+    action="{% url 'inventory:assets' %}"
     hx-get="{% url 'inventory:assets' %}"
-    hx-trigger="input changed delay:300ms"
+    hx-trigger="input changed delay:300ms from:#asset-search, change from:select, submit"
     hx-target="#asset-table"
-    hx-swap="outerHTML">
+    hx-swap="outerHTML"
+    class="flex flex-wrap items-center gap-4 mb-6">
 
-<div class="bg-white rounded-xl shadow-sm overflow-x-auto">
-    {% include "inventory/asset_table.html" %}
-</div>
+    <input type="search"
+        id="asset-search"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search assets..."
+        class="w-80 p-3 border border-slate-300 rounded-lg outline-none focus:border-blue-500">
+
+    <select name="category"
+        class="p-3 border border-slate-300 rounded-lg">
+
+        <option value="">All categories</option>
+
+        {% for value, label in categories %}
+        <option value="{{ value }}"
+            {% if category == value %}selected{% endif %}>
+            {{ label }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <select name="status"
+        class="p-3 border border-slate-300 rounded-lg">
+
+        <option value="">All statuses</option>
+
+        {% for value, label in statuses %}
+        <option value="{{ value }}"
+            {% if status == value %}selected{% endif %}>
+            {{ label }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <select name="sort"
+        class="p-3 border border-slate-300 rounded-lg">
+
+        <option value="name"
+            {% if sort == "name" %}selected{% endif %}>
+            Name (A-Z)
+        </option>
+
+        <option value="price_asc"
+            {% if sort == "price_asc" %}selected{% endif %}>
+            Price (low to high)
+        </option>
+
+        <option value="price_desc"
+            {% if sort == "price_desc" %}selected{% endif %}>
+            Price (high to low)
+        </option>
+
+        <option value="newest"
+            {% if sort == "newest" %}selected{% endif %}>
+            Newest purchase
+        </option>
+
+    </select>
+
+    <a href="{% url 'inventory:assets' %}"
+        class="text-blue-600 no-underline">
+        Reset
+    </a>
+
+</form>
+
+{% include "inventory/asset_table.html" %}
 
 {% endblock %}

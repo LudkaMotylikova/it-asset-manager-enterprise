@@ -16,4 +16,9 @@ urlpatterns = [
     path("assets/<int:pk>/delete/", views.asset_delete, name="asset_delete"),
     path("assets/<int:pk>/release/", views.asset_release, name="asset_release"),
     path("assets/<int:pk>/assign/", views.asset_assign, name="asset_assign"),
-]
+    path("assets/<int:pk>/retire/", views.asset_retire, name="asset_retire"),
+    path("assets/<int:pk>/", views.asset_detail, name="asset_detail"),
+    path("assets/export/", views.asset_export, name="asset_export"),
+    path("assets/import/", views.asset_import, name="asset_import"),
+    path("employees/<int:pk>/", views.employee_detail, name="employee_detail"),
+    ]

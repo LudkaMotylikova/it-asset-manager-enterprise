@@ -5,47 +5,77 @@
 <div class="flex items-center justify-between mb-6">
     <h1 class="text-3xl font-bold">{{ title }}</h1>
 
+    {% if perms.inventory.add_employee %}
     <a href="{% url 'inventory:employee_create' %}"
         class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg no-underline">
         + Add Employee
     </a>
+    {% endif %}
 </div>
 
-<div class="bg-white rounded-xl shadow-sm overflow-x-auto">
-    <table class="w-full border-collapse text-left">
-        <thead class="bg-slate-200 text-slate-700">
-            <tr>
-                <th class="p-4">First name</th>
-                <th class="p-4">Last name</th>
-                <th class="p-4">Email</th>
-                <th class="p-4">Department</th>
-                <th class="p-4">Actions</th>
-            </tr>
-        </thead>
+<!-- Search, filters and sorting -->
+<form id="employee-filters"
+    method="get"
+    action="{% url 'inventory:employees' %}"
+    hx-get="{% url 'inventory:employees' %}"
+    hx-trigger="input changed delay:300ms from:#employee-search, change from:select, submit"
+    hx-target="#employee-table"
+    hx-swap="outerHTML"
+    class="flex flex-wrap items-center gap-4 mb-6">
 
-        <tbody>
-            {% for employee in employees %}
-            <tr class="border-b border-slate-200 hover:bg-slate-50">
-                <td class="p-4">{{ employee.first_name }}</td>
-                <td class="p-4">{{ employee.last_name }}</td>
-                <td class="p-4">{{ employee.email }}</td>
-                <td class="p-4">{{ employee.department }}</td>
+    <input type="search"
+        id="employee-search"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search employees..."
+        class="w-80 p-3 border border-slate-300 rounded-lg outline-none focus:border-blue-500">
 
-                <td class="p-4">
-                    <a class="text-blue-600 no-underline mr-3"
-                        href="{% url 'inventory:employee_update' employee.pk %}">
-                        Edit
-                    </a>
+    <select name="department"
+        class="p-3 border border-slate-300 rounded-lg">
 
-                    <a class="text-red-600 no-underline"
-                        href="{% url 'inventory:employee_delete' employee.pk %}">
-                        Delete
-                    </a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+        <option value="">All departments</option>
+
+        {% for value in departments %}
+        <option value="{{ value }}"
+            {% if department == value %}selected{% endif %}>
+            {{ value }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <select name="sort"
+        class="p-3 border border-slate-300 rounded-lg">
+
+        <option value="first_name"
+            {% if sort == "first_name" %}selected{% endif %}>
+            First name (A-Z)
+        </option>
+
+        <option value="last_name"
+            {% if sort == "last_name" %}selected{% endif %}>
+            Last name (A-Z)
+        </option>
+
+        <option value="department"
+            {% if sort == "department" %}selected{% endif %}>
+            Department (A-Z)
+        </option>
+
+        <option value="assets_desc"
+            {% if sort == "assets_desc" %}selected{% endif %}>
+            Most assigned assets
+        </option>
+
+    </select>
+
+    <a href="{% url 'inventory:employees' %}"
+        class="text-blue-600 no-underline">
+        Reset
+    </a>
+
+</form>
+
+{% include "inventory/employee_table.html" %}
 
 {% endblock %}

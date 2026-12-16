@@ -17,7 +17,7 @@
 </div>
 
 <!-- KPI cards -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-8">
 
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         <p class="text-xs font-bold text-blue-600 uppercase tracking-wider">
@@ -59,6 +59,19 @@
     </div>
 
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <p class="text-xs font-bold text-slate-600 uppercase tracking-wider">
+            Retired
+        </p>
+        <p class="text-sm text-slate-500">Retired assets</p>
+        <div class="text-4xl font-bold text-slate-600">
+            {{ retired_assets }}
+        </div>
+        <p class="text-xs text-slate-400 mt-4">
+            No longer in use
+        </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         <p class="text-xs font-bold text-amber-600 uppercase tracking-wider">
             Investment
         </p>
@@ -82,7 +95,7 @@
         <h2 class="text-lg font-bold mt-0">Asset Utilization</h2>
 
         <p class="text-sm text-slate-500">
-            Equipment assignment overview
+            Active equipment assignment overview
         </p>
 
         <div class="flex justify-center my-8">
@@ -90,7 +103,7 @@
             <div class="relative w-48 h-48 rounded-full flex items-center justify-center"
                 style="background: conic-gradient(
                     #2563eb 0% {{ utilization }}%,
-                    {% if total_assets %}#10b981{% else %}#e2e8f0{% endif %}
+                    {% if assigned_assets or available_assets %}#10b981{% else %}#e2e8f0{% endif %}
                     {{ utilization }}% 100%);">
 
                 <div class="bg-white w-36 h-36 rounded-full flex flex-col items-center justify-center">
@@ -121,6 +134,10 @@
             </span>
             <strong>{{ available_assets }}</strong>
         </div>
+
+        <p class="text-xs text-slate-400 mt-4">
+            Retired assets are excluded from utilization.
+        </p>
 
     </section>
 
@@ -240,13 +257,17 @@
 
                     <td class="p-4">
 
-                        {% if asset.is_available %}
+                        {% if asset.status == "AVAILABLE" %}
                             <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">
                                 Available
                             </span>
-                        {% else %}
+                        {% elif asset.status == "ASSIGNED" %}
                             <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
                                 Assigned
+                            </span>
+                        {% elif asset.status == "RETIRED" %}
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-full text-xs font-medium">
+                                Retired
                             </span>
                         {% endif %}
 

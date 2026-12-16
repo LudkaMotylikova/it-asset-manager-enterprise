@@ -9,7 +9,10 @@
     <form method="post">
         {% csrf_token %}
 
-        <div class="[&_input]:w-full [&_input]:box-border [&_input]:p-3 [&_input]:border [&_input]:border-slate-300 [&_input]:rounded-lg [&_select]:w-full [&_select]:p-3 [&_select]:border [&_select]:border-slate-300 [&_select]:rounded-lg [&_label]:block [&_label]:mb-2 [&_label]:font-medium">
+        <div class="[&_input]:w-full [&_input]:box-border [&_input]:p-3 [&_input]:border [&_input]:border-slate-300 [&_input]:rounded-lg
+                    [&_select]:w-full [&_select]:p-3 [&_select]:border [&_select]:border-slate-300 [&_select]:rounded-lg
+                    [&_textarea]:w-full [&_textarea]:box-border [&_textarea]:p-3 [&_textarea]:border [&_textarea]:border-slate-300 [&_textarea]:rounded-lg
+                    [&_label]:block [&_label]:mb-2 [&_label]:font-medium">
             {{ form.as_p }}
         </div>
 

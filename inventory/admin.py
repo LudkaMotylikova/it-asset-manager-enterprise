@@ -17,11 +17,35 @@ class EmployeeAdmin(admin.ModelAdmin):
 class AssetAdmin(admin.ModelAdmin):
     list_display = (
         "name",
+        "asset_tag",
         "serial_number",
+        "manufacturer",
+        "model_name",
         "category",
+        "location",
         "purchase_price",
-        "assigned_to"
+        "assigned_to",
+        "status"
     )
-    search_fields = ("name", "serial_number", "category")
-    list_filter = ("category", "purchase_date")
+
+    search_fields = (
+        "name",
+        "asset_tag",
+        "serial_number",
+        "manufacturer",
+        "model_name",
+        "category",
+        "location"
+    )
+
+    list_filter = (
+        "category",
+        "purchase_date",
+        "manufacturer",
+        "location",
+        "status"
+    )
+
+    readonly_fields = ("created_at", "updated_at", "status", "assigned_to")
+
     ordering = ("-purchase_price", "name")
