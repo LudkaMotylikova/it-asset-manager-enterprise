@@ -290,9 +290,52 @@ business rules, authentication, and authorization.
 Production deployment requires additional
 environment-specific security configuration.
 
+
 ## Live Demo
 
-Public demo deployment is planned.
+The Enterprise Edition is available online.
+
+[Launch IT Asset Manager – Live Demo](https://lvdeveloper.eu.pythonanywhere.com/)
+
+### Demo Accounts
+
+Explore the application using one of the following accounts:
+
+| Role | Username | Password |
+|---|---|---|
+| Administrator | demo_admin | ExploreAssets2026! |
+| Viewer | demo_viewer | BrowseAssets2026! |
+
+### Administrator
+
+- Create, update, and delete assets and employees
+- Assign, release, and retire assets
+- View assignment history
+- Import and export Excel files
+- Explore all application features
+
+### Viewer
+
+- View dashboard statistics
+- Browse assets and employees
+- View asset details and assignment history
+- Search, filter, and sort records
+- Export assets to Excel
+
+### Demo Environment
+
+- Hosted on PythonAnywhere
+- Secured with HTTPS
+- Separate SQLite database
+- Fictional demonstration data
+- Role-based access control
+
+This is a shared demonstration environment.
+Changes made by visitors may be visible to other users.
+
+Demo data may be periodically restored.
+Please do not enter personal or confidential information.
+
 
 ## Project Versions
 
